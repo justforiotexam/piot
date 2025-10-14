@@ -214,37 +214,46 @@ End Class
             <pre><code>
 Imports System.IO
 
-Public Class Form1
-    Private filePath As String = "C:\temp\example.txt"
+Module Module1
+    Sub Main()
+        Dim filePath As String = "C:\temp\example.txt"
 
-    Private Sub Form1_Load(ByVal sender As Object, ByVal e As EventArgs) Handles MyBase.Load
+        ' Create folder if it doesn't exist
         If Not Directory.Exists("C:\temp") Then
             Directory.CreateDirectory("C:\temp")
         End If
 
+        ' Write to the file
         Try
             Using writer As StreamWriter = New StreamWriter(filePath)
                 writer.WriteLine("This is a text file")
                 writer.WriteLine("Created when the program runs")
             End Using
+            Console.WriteLine("File created successfully: " & filePath)
         Catch ex As Exception
-            MessageBox.Show("Error writing to file: " & ex.Message, "Error")
+            Console.WriteLine("Error writing to file: " & ex.Message)
         End Try
-    End Sub
 
-    Private Sub Button1_Click(ByVal sender As Object, ByVal e As EventArgs) Handles Button1.Click
+        ' Read from the file
         Try
             If File.Exists(filePath) Then
                 Dim content As String = File.ReadAllText(filePath)
-                RichTextBox1.Text = content
+                Console.WriteLine()
+                Console.WriteLine("File Contents:")
+                Console.WriteLine(content)
             Else
-                MessageBox.Show("File not found: " & filePath, "Error")
+                Console.WriteLine("File not found: " & filePath)
             End If
         Catch ex As Exception
-            MessageBox.Show("Error reading file: " & ex.Message, "Error")
+            Console.WriteLine("Error reading file: " & ex.Message)
         End Try
+
+        Console.WriteLine()
+        Console.WriteLine("Press any key to exit...")
+        Console.ReadKey()
     End Sub
-End Class
+End Module
+
             </code></pre>
         </td>
     </tr>
