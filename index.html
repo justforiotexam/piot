@@ -24,7 +24,47 @@
 </head>
 <body>
 
-    fuck
+    <table border="1" cellspacing="0" cellpadding="8">
+  <tr>
+    <th>VB.NET Code</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>
+      <pre>
+Public Class Animal
+    Public Sub Speak()
+        Console.WriteLine("The animal makes sound")
+    End Sub
+End Class
+      </pre>
+    </td>
+    <td>
+      Defines a base class <b>Animal</b> with a method <b>Speak()</b> 
+      that prints a sound message to the console.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <pre>
+Public Class Dog
+    Inherits Animal
+
+Module Module1
+    Sub Main()
+        Dim d As New Dog()
+        d.Speak()
+        Console.ReadLine()
+    End Sub
+End Module
+      </pre>
+    </td>
+    <td>
+      The <b>Dog</b> class inherits from <b>Animal</b>.  
+      In <b>Main()</b>, it creates a <b>Dog</b> object and calls the inherited <b>Speak()</b> method.
+    </td>
+  </tr>
+</table>
 
 </body>
 </html>
