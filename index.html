@@ -371,8 +371,14 @@ End Module
              </code></pre>
         </td>
     </tr>
-      <td>
+    
+
+<tr>
+        <td>online examination</td>
+        <td>
             <pre><code>
+
+                <p>
 <p>
 &lt;%@ page language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;!DOCTYPE html&gt;<br>
 &lt;html&gt;<br>
@@ -394,23 +400,167 @@ End Module
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;<br>
 &lt;/body&gt;<br>
 &lt;/html&gt;
+&lt;%@ page language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;!DOCTYPE html&gt;<br>
+&lt;html&gt;<br>
+&lt;head&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Online Exam&lt;/title&gt;<br>
+&lt;/head&gt;<br>
+&lt;body&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;form runat=&quot;server&quot;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Online Examination System&lt;/h2&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblQuestion&quot; runat=&quot;server&quot; Text=&quot;Q1. What is the capital of India?&quot;&gt;&lt;/asp:Label&gt;&lt;br /&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:RadioButtonList ID=&quot;rblOptions&quot; runat=&quot;server&quot;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Mumbai&quot; Value=&quot;Mumbai&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Delhi&quot; Value=&quot;Delhi&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Chennai&quot; Value=&quot;Chennai&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Kolkata&quot; Value=&quot;Kolkata&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/asp:RadioButtonList&gt;&lt;br /&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Button ID=&quot;btnSubmit&quot; runat=&quot;server&quot; Text=&quot;Submit&quot; OnClick=&quot;btnSubmit_Click&quot; /&gt;&lt;br /&gt;&lt;hr /&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblResult&quot; runat=&quot;server&quot; ForeColor=&quot;Blue&quot;&gt;&lt;/asp:Label&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;<br>
+&lt;/body&gt;<br>
+&lt;/html&gt;
 </p>
-                
+</p>
              </code></pre>
         </td>
-    <td>
+    </tr>  
+    <tr>
+        <td>Mobile shop</td>
+        <td>
             <pre><code>
 
-                
+                <p>
+<p>
+&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;br&gt;
+&lt;!DOCTYPE HTML&gt;&lt;br&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;br&gt;
+&lt;head runat=&quot;server&quot;&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Online Mobile Shop&lt;/title&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;style&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body { font-family: Arial; margin: 20px; }&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;table { border-collapse: collapse; width: 60%; margin-bottom: 20px; }&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;th, td { border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #82f2f2; }&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/style&gt;&lt;br&gt;
+&lt;/head&gt;&lt;br&gt;
+&lt;body&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;form id=&quot;form1&quot; runat=&quot;server&quot;&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Online Mobile Shop&lt;/h1&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:GridView ID=&quot;gvMobiles&quot; runat=&quot;server&quot; AutoGenerateColumns=&quot;false&quot; OnRowCommand=&quot;AddToCart&quot;&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Columns&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:BoundField DataField=&quot;Name&quot; HeaderText=&quot;Mobile Name&quot; /&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:BoundField DataField=&quot;Price&quot; HeaderText=&quot;Price ($)&quot; /&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ButtonField Text=&quot;Add to Cart&quot; CommandName=&quot;Add&quot; /&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Columns&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/asp:GridView&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Shopping Cart&lt;/h2&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:GridView ID=&quot;gvCart&quot; runat=&quot;server&quot; AutoGenerateColumns=&quot;true&quot;&gt;&lt;/asp:GridView&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;&lt;br&gt;
+&lt;/body&gt;&lt;br&gt;
+&lt;/html&gt;
+    &lt;asp:Label ID=&quot;lblTotal&quot; runat=&quot;server&quot; Font-Bold=&quot;true&quot; /&gt;&lt;br&gt;
+&lt;script runat=&quot;server&quot;&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;static List&lt;dynamic&gt; mobiles = new List&lt;dynamic&gt; {&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;Samsung Galaxy&quot;, Price = 799 },&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;iPhone 14&quot;, Price = 999 },&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;OnePlus 10&quot;, Price = 699 },&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;Pixel 7&quot;, Price = 599 }&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;};&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;static List&lt;dynamic&gt; cart = new List&lt;dynamic&gt;();&lt;br&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;protected void Page_Load(object sender, EventArgs e)&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!IsPostBack)&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gvMobiles.DataSource = mobiles;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gvMobiles.DataBind();&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BindCart();&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;protected void AddToCart(object sender, GridViewCommandEventArgs e)&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (e.CommandName == &quot;Add&quot;)&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int index = Convert.ToInt32(e.CommandArgument);&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cart.Add(mobiles[index]);&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BindCart();&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;&lt;/script&gt;
+    void BindCart()<br>
+{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gvCart.DataSource = cart;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gvCart.DataBind();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;lblTotal.Text = &quot;Total: $&quot; + cart.Sum(x =&gt; (int)x.Price);<br>
+}
+&lt;/script&gt;<br>
+&lt;/body&gt;<br>
+&lt;/html&gt;
+</p>
+</p>
              </code></pre>
         </td>
-    <td>
+    </tr>
+    <tr>
+        <td>regestation form</td>
+        <td>
             <pre><code>
 
-                
+                <p>
+                    &lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;br&gt;
+&lt;!DOCTYPE html&gt;&lt;br&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;br&gt;
+&lt;head runat=&quot;server&quot;&gt;&lt;title&gt;Register&lt;/title&gt;&lt;/head&gt;&lt;br&gt;
+&lt;body&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;form id=&quot;form1&quot; runat=&quot;server&quot;&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Register&lt;/h2&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblMsg&quot; runat=&quot;server&quot; ForeColor=&quot;Green&quot;&gt;&lt;/asp:Label&gt;&lt;br /&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name:&lt;br /&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:TextBox ID=&quot;txtName&quot; runat=&quot;server&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Email:&lt;br /&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:TextBox ID=&quot;txtEmail&quot; runat=&quot;server&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Password:&lt;br /&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:TextBox ID=&quot;txtPass&quot; runat=&quot;server&quot; TextMode=&quot;Password&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Button ID=&quot;btnSubmit&quot; runat=&quot;server&quot; Text=&quot;Register&quot; OnClick=&quot;btnSubmit_Click&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:RequiredFieldValidator ControlToValidate=&quot;txtName&quot; runat=&quot;server&quot; ErrorMessage=&quot;Name Required&quot; ForeColor=&quot;Red&quot; /&gt;&lt;br&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;&lt;br&gt;
+&lt;/body&gt;&lt;br&gt;
+&lt;/html&gt;
+                    &lt;asp:RequiredFieldValidator ControlToValidate=&quot;txtEmail&quot;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;runat=&quot;server&quot; ErrorMessage=&quot;Email Required&quot; ForeColor=&quot;Red&quot; Display=&quot;Dynamic&quot; /&gt;&lt;br /&gt;<br><br>
+
+&lt;asp:RequiredFieldValidator ControlToValidate=&quot;txtPass&quot;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;runat=&quot;server&quot; ErrorMessage=&quot;Password Required&quot; ForeColor=&quot;Red&quot; Display=&quot;Dynamic&quot; /&gt;&lt;br /&gt;<br><br>
+
+&lt;/form&gt;<br><br>
+
+&lt;script runat=&quot;server&quot;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;protected void btnSubmit_Click(object sender, EventArgs e)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (Page.IsValid)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lblMsg.Text = &quot;Thank you for registering, &quot; + txtName.Text + &quot;!&quot;;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txtName.Text = string.Empty;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txtEmail.Text = string.Empty;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txtPass.Text = string.Empty;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&lt;/script&gt;<br><br>
+
+&lt;/body&gt;<br>
+&lt;/html&gt;
+                    
+</p>
              </code></pre>
         </td>
-                
+    </tr>
+    
 </table>
 
 </body>
