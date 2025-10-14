@@ -373,7 +373,28 @@ End Module
     </tr>
       <td>
             <pre><code>
-
+<p>
+&lt;%@ page language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;!DOCTYPE html&gt;<br>
+&lt;html&gt;<br>
+&lt;head&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Online Exam&lt;/title&gt;<br>
+&lt;/head&gt;<br>
+&lt;body&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;form runat=&quot;server&quot;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Online Examination System&lt;/h2&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblQuestion&quot; runat=&quot;server&quot; Text=&quot;Q1. What is the capital of India?&quot;&gt;&lt;/asp:Label&gt;&lt;br /&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:RadioButtonList ID=&quot;rblOptions&quot; runat=&quot;server&quot;&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Mumbai&quot; Value=&quot;Mumbai&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Delhi&quot; Value=&quot;Delhi&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Chennai&quot; Value=&quot;Chennai&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Kolkata&quot; Value=&quot;Kolkata&quot;&gt;&lt;/asp:ListItem&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/asp:RadioButtonList&gt;&lt;br /&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Button ID=&quot;btnSubmit&quot; runat=&quot;server&quot; Text=&quot;Submit&quot; OnClick=&quot;btnSubmit_Click&quot; /&gt;&lt;br /&gt;&lt;hr /&gt;<br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblResult&quot; runat=&quot;server&quot; ForeColor=&quot;Blue&quot;&gt;&lt;/asp:Label&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;<br>
+&lt;/body&gt;<br>
+&lt;/html&gt;
+</p>
                 
              </code></pre>
         </td>
