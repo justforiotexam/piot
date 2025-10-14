@@ -28,8 +28,228 @@ Module Module1
 End Module</td>
   </tr>
   <tr>
-    <td>Data 1</td>
-    <td>Data 2</td>
+    <td>Calculator</td>
+    <td>Dim button As Button = CType (Sender, Button)
+First Number = val (txt_Display.Text)
+Operation = button.Text
+IS Operation clicked = True
+End Sub
+private Sub Btn_equ_Click (By val sender As Object, By val e As Event Args) Handles Btn_equ.click
+Second Number = val (Text_Display.text)
+private Sub Btn_enter_Click (By val sender As Object, By val e As Event Args) Handles Btn_enter.Click
+select Case Operating
+case "+"
+Txt_Display.Text = (First Number + Second Number).ToString()
+Case "-"
+Txt_Display.Text = (First Number - Second Number).ToString()
+Case "*"
+Txt_Display.Text = (First Number * Second Number).ToString()
+If Second Number <> 0 Then
+Txt_Display.Text = (First Number / Second Number).ToString()
+ElseTxt_Display.Text = "Error"
+End If
+End select
+is Operator clicked = True
+End Sub
+private Sub Btn_clear.click (Byval sender As Object, Byval As EventArgs) Handles Btn_clear.click
+Txt_Display.Text = "0"
+First Number = 0
+Second Number = 0
+Operation = ""
+End Sub
+private Sub Calculator_form_Load (Byval sender As Object, By val e As EventArgs) Handles MyBase.Load
+Txt_Display.Text = "0"
+End Sub
+End class</td>
+  </tr>
+  <tr>
+    <td>menu</td>
+    <td>private Sub Exit Tool strip MenuItem - click (By val serder As System. object, ByVal e As System. Event Args) Handles Exit Tool Strip menu item.click
+
+End
+
+End Sub
+
+private Sub NewTool stripMenuItem_click(ByVal sender As Syston. Object, By val e As System.EventArgs) Handles Newtool stripment Item.click
+
+Form2. Showc)
+
+End Sub
+
+private Sub Format Tool strip Menu Item-click (By val Sender As System.Object, ByVal & As System.EventArgs)
+
+Handles. Format Tool. Strip MenuItem.click
+
+Menu Strip. Back color = Color. Dim Gray
+
+End Sub
+
+End class</td>
+  </tr>
+  <tr>
+    <td>font application</td>
+    <td>public class form1
+
+private dub dubit-lick(ByVal sender As Gystem. Object, ByVal e As System. Event Args) Handles
+
+Submit. click
+
+If Font Dialog 1. Show Dialog windows.Forms.
+
+Dialog Derult Canced Then
+
+RichText Box1.font = Font Dialog1.Font
+
+RichText Box 1. Ford color = color. crimson
+
+End If
+
+End rub
+
+End class</td>
+  </tr>
+  <tr>
+    <td>tool box set editor</td>
+    <td>Public class form 1
+
+Dim 3 As String
+
+private Sub tool @trip Button2-click (ByVal Konder As System. Object, ByVal e As Oystem Event Airgs) Handles Button2.click.
+
+8 = Inputbar ("Enter the name of the file to open")
+
+Text box.Text = S
+
+End sub
+
+private Sub todstrip Button 1-click(ByVal Bender As
+
+System.Object. By Val e As System. Event Args) Handles Button1.click
+
+Message Box Bhowl" you clicked the same icon")
+
+End Sub
+
+private sub tool trip Button3.click(ByVal As dyrtem. Object, ByVal e As System. event Args) Handles
+
+Button2.click
+
+print Dialog1. show Dialog()
+
+the
+
+OK
+
+End Sub
+
+End clay</td>
+  </tr>
+  <tr>
+    <td>create and read text file</td>
+    <td>Import system. To public class form1
+
+private filepath As @tring = "c:\templexample.txt" private sub form1-Load (denden As Object, e As Event Args) Handles MyBase. Load.
+
+If not Directory. Exists ("C:\temp") Then Directory, create Directory("c:\temp")
+
+End of
+
+try
+
+using writer As StreamWriter : New StreamWriter
+
+(filepath)
+
+Writer.WriteLine("This is a text file")
+
+Writer - Writetinel created when the program runs")
+
+Eng using
+
+Catch ex As Exception
+
+MessageBox.Show("Error writing to file & Ex. Mevage "Error")
+
+End try
+
+End Sub
+private Sub Button 1- click Loender As System.Object, e As System. Event Args) Handles Button1.click
+
+try
+
+If file exists (filepath) Then
+
+Dim content As String = File.ReadAlText (Filepath)
+
+Rich Text Box 1. Text = content
+
+Message box.Show("File not found": & FilePath. "Error")
+
+Else
+
+End If
+
+Latch ese As Exception
+
+Messagebox. Show("Error reading File: & Ex Merage.
+
+"Error")
+
+End try
+
+End Sub
+
+End class.</td>
+  </tr>
+  <tr>
+    <td>Binary search</td>
+    <td>Module Module1
+    Sub Main()
+        Dim arr(4) As Integer
+        Dim s As Integer
+        Dim flag As Integer = -1
+        Dim first As Integer
+        Dim last As Integer
+        Dim middle As Integer
+        Dim i As Integer
+
+        Console.WriteLine("Enter 5 sorted integer elements:")
+        For i = 0 To 4
+            Console.Write("Element({0}): ", i)
+            arr(i) = Integer.Parse(Console.ReadLine())
+        Next
+
+        Console.WriteLine()
+        Console.Write("Enter item for searching: ")
+        s = Integer.Parse(Console.ReadLine())
+
+        first = 0
+        last = 4
+
+        While first <= last
+            middle = (first + last) / 2
+
+            If arr(middle) < s Then
+                first = middle + 1
+            ElseIf arr(middle) = s Then
+                flag = middle
+                Exit While
+            Else
+                last = middle - 1
+            End If
+        End While
+
+        Console.WriteLine()
+        If flag <> -1 Then
+            Console.WriteLine("✅ Item found at index {0} in the array.", flag)
+        Else
+            Console.WriteLine("❌ Item not found.")
+        End If
+
+        Console.ReadKey()
+    End Sub
+End Module
+</td>
   </tr>
 </table>
 
