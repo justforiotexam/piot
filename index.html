@@ -285,7 +285,27 @@ End Class
         <td>Binary Search</td>
         <td>
             <pre><code>
+Imports System.Collections.Generic
+
 Module Module1
+    ' --- Predefined test inputs ---
+    ' You can edit these values to test different inputs.
+    ' The last value is the number to search.
+    Dim predefinedInputs As New Queue(Of String)(
+        New String() {"10", "20", "30", "40", "50", "30"}
+    )
+
+    ' Function to safely read input (works even if Console.ReadLine is unsupported)
+    Function SafeReadLine() As String
+        If predefinedInputs.Count > 0 Then
+            Dim value As String = predefinedInputs.Dequeue()
+            Console.WriteLine(value) ' show what was "entered"
+            Return value
+        Else
+            Return Nothing
+        End If
+    End Function
+
     Sub Main()
         Dim arr(4) As Integer
         Dim s As Integer
@@ -296,20 +316,51 @@ Module Module1
         Dim i As Integer
 
         Console.WriteLine("Enter 5 sorted integer elements:")
+
+        ' Input validation for array elements
         For i = 0 To 4
-            Console.Write("Element({0}): ", i)
-            arr(i) = Integer.Parse(Console.ReadLine())
+            Dim input As String
+            Dim value As Integer
+            Dim valid As Boolean = False
+
+            Do
+                Console.Write("Element({0}): ", i)
+                input = SafeReadLine()
+
+                If Integer.TryParse(input, value) Then
+                    arr(i) = value
+                    valid = True
+                Else
+                    Console.WriteLine("Please enter a valid integer.")
+                End If
+            Loop Until valid
         Next
 
         Console.WriteLine()
-        Console.Write("Enter item for searching: ")
-        s = Integer.Parse(Console.ReadLine())
+
+        ' Input validation for search element
+        Dim searchInput As String
+        Dim searchValue As Integer
+        Dim searchValid As Boolean = False
+
+        Do
+            Console.Write("Enter item for searching: ")
+            searchInput = SafeReadLine()
+
+            If Integer.TryParse(searchInput, searchValue) Then
+                s = searchValue
+                searchValid = True
+            Else
+                Console.WriteLine("Please enter a valid integer.")
+            End If
+        Loop Until searchValid
 
         first = 0
         last = 4
 
+        ' Binary search logic
         While first <= last
-            middle = (first + last) / 2
+            middle = (first + last) \ 2
 
             If arr(middle) < s Then
                 first = middle + 1
@@ -323,14 +374,15 @@ Module Module1
 
         Console.WriteLine()
         If flag <> -1 Then
-            Console.WriteLine("✅ Item found at index {0}.", flag)
+            Console.WriteLine("Item found at index {0}.", flag)
         Else
-            Console.WriteLine("❌ Item not found.")
+            Console.WriteLine("Item not found.")
         End If
 
         Console.ReadKey()
     End Sub
 End Module
+
             </code></pre>
         </td>
     </tr>
