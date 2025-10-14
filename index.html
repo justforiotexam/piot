@@ -223,6 +223,38 @@ End Class
     </tr>
 
     <tr>
+        <td>Save and Open Dialog Box</td>
+        <td>
+            <pre><code>
+' ---------- Save File Dialog ----------
+Public Class Form1
+    Private Sub BtnSave_Click(ByVal sender As Object, ByVal e As EventArgs) Handles BtnSave.Click
+        SaveFileDialog1.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*"
+        If SaveFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            My.Computer.FileSystem.WriteAllText(SaveFileDialog1.FileName, RichTextBox1.Text, True)
+        End If
+    End Sub
+End Class
+
+' ---------- Open File Dialog ----------
+Public Class Form2
+    Private Sub BtnOpen_Click(ByVal sender As Object, ByVal e As EventArgs) Handles BtnOpen.Click
+        Dim ofd As New OpenFileDialog
+        ofd.Title = "Open Text File"
+        ofd.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*"
+        ofd.InitialDirectory = "C:\Users\Public\Documents"
+
+        If ofd.ShowDialog() = DialogResult.OK Then
+            Dim fileContent As String = IO.File.ReadAllText(ofd.FileName)
+            RichTextBox1.Text = fileContent
+        End If
+    End Sub
+End Class
+            </code></pre>
+        </td>
+    </tr>
+
+    <tr>
         <td>Binary Search</td>
         <td>
             <pre><code>
