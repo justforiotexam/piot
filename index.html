@@ -1,630 +1,652 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>VB.NET Code Reference Table</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f9fafb;
-            margin: 40px;
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            background-color: #fff;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            vertical-align: top;
-        }
-        th {
-            background-color: #0078d7;
-            color: white;
-            text-align: left;
-        }
-        td:first-child {
-            font-weight: bold;
-            width: 20%;
-            background-color: #f0f8ff;
-        }
-        pre {
-            background-color: #f4f4f4;
-            padding: 10px;
-            border-radius: 6px;
-            overflow-x: auto;
-        }
-        code {
-            font-family: Consolas, monospace;
-            color: #222;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Lab - MCA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.program {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.program h3 {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.program p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.copy-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.copy-btn:hover {
+    background: #1d4ed8;
+}
+
+.copy-btn.copied {
+    background: #15803d;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    .program {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .copy-btn {
+        width: 100%;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<h1>VB.NET Code Reference Table</h1>
+<header>
+    <h1>Deep Learning Lab</h1>
+    <p>MCA Practical Programs | Code Copy Portal</p>
+</header>
 
-<table>
-    <tr>
-        <th>Topic</th>
-        <th>VB.NET Code</th>
-    </tr>
+<main class="container" id="programList"></main>
 
-    <tr>
-        <td>Inheritance</td>
-        <td>
-            <pre><code>
-Public Class Animal
-    Public Sub Speak()
-        Console.WriteLine("The animal makes sound")
-    End Sub
-End Class
+<footer>
+    Deep Learning Lab - MCA
+</footer>
 
-Public Class Dog
-    Inherits Animal
-End Class
+<script>
+const programs = [
 
-Module Module1
-    Sub Main()
-        Dim d As New Dog()
-        d.Speak()
-        Console.ReadLine()
-    End Sub
-End Module
-            </code></pre>
-        </td>
-    </tr>
+{
+title: "Program 1 - TensorFlow and Keras Installation",
+description: "Installation commands",
+code: `py --version
+py -m pip install --upgrade pip
+py -m pip install tensorflow jupyter ipykernel numpy matplotlib scikit-learn pillow
+py -c "import tensorflow as tf; print('TensorFlow:', tf.__version__); print('Keras:', tf.keras.__version__)"` 
+},
 
-    <tr>
-        <td>Calculator</td>
-        <td>
-            <pre><code>
-pulilic class calculator
+{
+title: "Program 2 - ANN for Digit Recognition",
+description: "Handwritten digit recognition using MNIST",
+code: `import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
 
-Dim
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
 
-numl as soulle
+x_train = x_train / 255.0
+x_test = x_test / 255.0
 
-Dim nume as Double
+model = tf.keras.Sequential([
+    tf.keras.Input(shape=(28, 28)),
+    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dense(10, activation='softmax')
+])
 
-Dim operation as String
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
 
-Dim iis operator As Boolean = false
+model.fit(x_train, y_train, epochs=5)
 
-Brivate sub Numberclick (ByVal sender As Object, ByVal e
+loss, accuracy = model.evaluate(x_test, y_test)
 
-As Fuont Args) Handles letho.click, liln 1 click, bith 2. click, lith 3. click, lith 4. click, leth 5. click, leth-6. Click, lith 7. click, lith 8. click, lith-9.deck
+print("\\nTest Accuracy:", accuracy * 100, "%")
 
-Dim lutton As Button = (Type (derder. Button)
+predictions = model.predict(x_test)
 
-Tend = "0" or is operator clicked Then If tnd Display Tend
+plt.figure(figsize=(15, 6))
 
-Trat Disphy, Tond="" End If
+for digit in range(10):
+    index = np.where(y_test == digit)[0][0]
+    predicted_digit = np.argmax(predictions[index])
 
-To Fant Display Tent = Lutten-lat is operator clicted = false End su
+    plt.subplot(2, 5, digit + 1)
+    plt.imshow(x_test[index], cmap='gray')
+    plt.title("Actual: " + str(digit) +
+              "\\nPredicted: " + str(predicted_digit))
+    plt.axis('off')
 
-Private sub operation click (ByVal sender As aliject, e As EventArgs) Handles Btn_Add, click, Bth sub click, Bio-mul.click
+    print("Actual Digit:", digit)
+    print("Predicted Digit:", predicted_digit)
+    print("----------------------")
 
-Bth-Div.click
-Dim button As Button = CType(Sender, Button)
-FirstNumber = Val(txt_Display.Text)
-Operation = button.Text
-IsOperationClicked = True
+plt.suptitle("ANN Handwritten Digit Recognition (0-9)", fontsize=16)
+plt.tight_layout()
+plt.show()`
+},
 
-Private Sub Btn_equ_Click(ByVal sender As Object, ByVal e As EventArgs) Handles Btn_equ.Click
-    SecondNumber = Val(txt_Display.Text)
-    Select Case Operation
-        Case "+"
-            Txt_Display.Text = (FirstNumber + SecondNumber).ToString()
-        Case "-"
-            Txt_Display.Text = (FirstNumber - SecondNumber).ToString()
-        Case "*"
-            Txt_Display.Text = (FirstNumber * SecondNumber).ToString()
-        Case "/"
-            If SecondNumber <> 0 Then
-                Txt_Display.Text = (FirstNumber / SecondNumber).ToString()
-            Else
-                Txt_Display.Text = "Error"
-            End If
-    End Select
-    IsOperationClicked = True
-End Sub
+{
+title: "Program 3 - CNN for Image Classification",
+description: "Image classification using CIFAR-10",
+code: `import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
 
-Private Sub Btn_clear_Click(ByVal sender As Object, ByVal e As EventArgs) Handles Btn_clear.Click
-    Txt_Display.Text = "0"
-    FirstNumber = 0
-    SecondNumber = 0
-    Operation = ""
-End Sub
+print("Loading CIFAR-10 dataset...")
 
-Private Sub Calculator_form_Load(ByVal sender As Object, ByVal e As EventArgs) Handles MyBase.Load
-    Txt_Display.Text = "0"
-End Sub
-            </code></pre>
-        </td>
-    </tr>
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
 
-    <tr>
-        <td>Menu</td>
-        <td>
-            <pre><code>
-Private Sub ExitToolStripMenuItem_Click(ByVal sender As Object, ByVal e As EventArgs) Handles ExitToolStripMenuItem.Click
-    End
-End Sub
+class_names = [
+    'Airplane', 'Automobile', 'Bird', 'Cat', 'Deer',
+    'Dog', 'Frog', 'Horse', 'Ship', 'Truck'
+]
 
-Private Sub NewToolStripMenuItem_Click(ByVal sender As Object, ByVal e As EventArgs) Handles NewToolStripMenuItem.Click
-    Form2.Show()
-End Sub
+x_train = x_train.astype("float32") / 255.0
+x_test = x_test.astype("float32") / 255.0
 
-Private Sub FormatToolStripMenuItem_Click(ByVal sender As Object, ByVal e As EventArgs) Handles FormatToolStripMenuItem.Click
-    MenuStrip.BackColor = Color.DimGray
-End Sub
-            </code></pre>
-        </td>
-    </tr>
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(32, 32, 3)),
 
-    <tr>
-        <td>Font Application</td>
-        <td>
-            <pre><code>
-Public Class Form1
-    Private Sub Submit_Click(ByVal sender As Object, ByVal e As EventArgs) Handles Submit.Click
-        If FontDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
-            RichTextBox1.Font = FontDialog1.Font
-            RichTextBox1.ForeColor = Color.Crimson
-        End If
-    End Sub
-End Class
-            </code></pre>
-        </td>
-    </tr>
+    tf.keras.layers.Conv2D(32, (3, 3), activation='relu'),
+    tf.keras.layers.MaxPooling2D((2, 2)),
 
-    <tr>
-        <td>Toolbox Set Editor</td>
-        <td>
-            <pre><code>
-Public Class Form1
-    Dim s As String
+    tf.keras.layers.Conv2D(64, (3, 3), activation='relu'),
+    tf.keras.layers.MaxPooling2D((2, 2)),
 
-    Private Sub ToolStripButton2_Click(ByVal sender As Object, ByVal e As EventArgs) Handles ToolStripButton2.Click
-        s = InputBox("Enter the name of the file to open")
-        TextBox1.Text = s
-        SaveDialog1.ShowDialog()
-    End Sub
+    tf.keras.layers.Conv2D(64, (3, 3), activation='relu'),
 
-    Private Sub ToolStripButton1_Click(ByVal sender As Object, ByVal e As EventArgs) Handles ToolStripButton1.Click
-        MessageBox.Show("You clicked the same icon")
-    End Sub
+    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dense(64, activation='relu'),
+    tf.keras.layers.Dense(10, activation='softmax')
+])
 
-    Private Sub ToolStripButton3_Click(ByVal sender As Object, ByVal e As EventArgs) Handles ToolStripButton3.Click
-        PrintDialog1.ShowDialog()
-    End Sub
-End Class
-            </code></pre>
-        </td>
-    </tr>
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
 
-    <tr>
-        <td>Create and Read Text File</td>
-        <td>
-            <pre><code>
-Imports System.IO
+model.summary()
 
-Module Module1
-    Sub Main()
-        Dim filePath As String = "C:\temp\example.txt"
+print("\\nTraining CNN Model...")
 
-        ' Create folder if it doesn't exist
-        If Not Directory.Exists("C:\temp") Then
-            Directory.CreateDirectory("C:\temp")
-        End If
+history = model.fit(
+    x_train,
+    y_train,
+    epochs=5,
+    batch_size=64,
+    validation_split=0.1
+)
 
-        ' Write to the file
-        Try
-            Using writer As StreamWriter = New StreamWriter(filePath)
-                writer.WriteLine("This is a text file")
-                writer.WriteLine("Created when the program runs")
-            End Using
-            Console.WriteLine("File created successfully: " & filePath)
-        Catch ex As Exception
-            Console.WriteLine("Error writing to file: " & ex.Message)
-        End Try
+loss, accuracy = model.evaluate(x_test, y_test, verbose=1)
 
-        ' Read from the file
-        Try
-            If File.Exists(filePath) Then
-                Dim content As String = File.ReadAllText(filePath)
-                Console.WriteLine()
-                Console.WriteLine("File Contents:")
-                Console.WriteLine(content)
-            Else
-                Console.WriteLine("File not found: " & filePath)
-            End If
-        Catch ex As Exception
-            Console.WriteLine("Error reading file: " & ex.Message)
-        End Try
+print("\\nMODEL EVALUATION")
+print("--------------------------")
+print("Test Accuracy:", accuracy * 100, "%")
+print("Test Loss:", loss)
 
-        Console.WriteLine()
-        Console.WriteLine("Press any key to exit...")
-        Console.ReadKey()
-    End Sub
-End Module
+model.save("cnn_model.keras")
+print("\\nModel saved successfully!")
 
+plt.figure(figsize=(10, 5))
+plt.plot(history.history['accuracy'], label='Training Accuracy')
+plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+plt.title("CNN Model Accuracy")
+plt.xlabel("Epochs")
+plt.ylabel("Accuracy")
+plt.legend()
+plt.grid()
+plt.savefig("cnn_accuracy.png")
+plt.show()
 
-            </code></pre>
-        </td>
-    </tr>
+plt.figure(figsize=(10, 5))
+plt.plot(history.history['loss'], label='Training Loss')
+plt.plot(history.history['val_loss'], label='Validation Loss')
+plt.title("CNN Model Loss")
+plt.xlabel("Epochs")
+plt.ylabel("Loss")
+plt.legend()
+plt.grid()
+plt.savefig("cnn_loss.png")
+plt.show()
 
-    <tr>
-        <td>Save and Open Dialog Box</td>
-        <td>
-            <pre><code>
-' ---------- Save File Dialog ----------
-Public Class Form1
-    Private Sub BtnSave_Click(ByVal sender As Object, ByVal e As EventArgs) Handles BtnSave.Click
-        SaveFileDialog1.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*"
-        If SaveFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
-            My.Computer.FileSystem.WriteAllText(SaveFileDialog1.FileName, RichTextBox1.Text, True)
-        End If
-    End Sub
-End Class
+index = 10
 
-' ---------- Open File Dialog ----------
-Public Class Form2
-    Private Sub BtnOpen_Click(ByVal sender As Object, ByVal e As EventArgs) Handles BtnOpen.Click
-        Dim ofd As New OpenFileDialog
-        ofd.Title = "Open Text File"
-        ofd.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*"
-        ofd.InitialDirectory = "C:\Users\Public\Documents"
+prediction = model.predict(
+    np.expand_dims(x_test[index], axis=0),
+    verbose=0
+)
 
-        If ofd.ShowDialog() = DialogResult.OK Then
-            Dim fileContent As String = IO.File.ReadAllText(ofd.FileName)
-            RichTextBox1.Text = fileContent
-        End If
-    End Sub
-End Class
-            </code></pre>
-        </td>
-    </tr>
+predicted_class = np.argmax(prediction[0])
+actual_class = int(y_test[index][0])
 
-    <tr>
-        <td>Binary Search</td>
-        <td>
-            <pre><code>
-Imports System.Collections.Generic
+print("\\nIMAGE CLASSIFICATION RESULT")
+print("--------------------------")
+print("Actual Class:", class_names[actual_class])
+print("Predicted Class:", class_names[predicted_class])
+print("Confidence:", round(float(prediction[0][predicted_class]) * 100, 2), "%")
 
-Module Module1
-    ' --- Predefined test inputs ---
-    ' You can edit these values to test different inputs.
-    ' The last value is the number to search.
-    Dim predefinedInputs As New Queue(Of String)(
-        New String() {"10", "20", "30", "40", "50", "30"}
+plt.imshow(x_test[index])
+plt.title("Actual: " + class_names[actual_class] +
+          "\\nPredicted: " + class_names[predicted_class])
+plt.axis("off")
+plt.show()`
+},
+
+{
+title: "Program 4 - Pre-trained Model for Image Classification",
+description: "MobileNetV2 image classification",
+code: `import tensorflow as tf
+import numpy as np
+
+from tensorflow.keras.applications.mobilenet_v2 import (
+    MobileNetV2,
+    preprocess_input,
+    decode_predictions
+)
+
+from tensorflow.keras.preprocessing import image
+
+print("Loading pre-trained MobileNetV2 model...")
+
+model = MobileNetV2(weights="imagenet")
+
+print("Model loaded successfully!")
+
+img_path = input("Enter the image path: ")
+
+try:
+    img = image.load_img(
+        img_path,
+        target_size=(224, 224)
     )
 
-    ' Function to safely read input (works even if Console.ReadLine is unsupported)
-    Function SafeReadLine() As String
-        If predefinedInputs.Count > 0 Then
-            Dim value As String = predefinedInputs.Dequeue()
-            Console.WriteLine(value) ' show what was "entered"
-            Return value
-        Else
-            Return Nothing
-        End If
-    End Function
+    img_array = image.img_to_array(img)
+    img_array = np.expand_dims(img_array, axis=0)
+    img_array = preprocess_input(img_array)
 
-    Sub Main()
-        Dim arr(4) As Integer
-        Dim s As Integer
-        Dim flag As Integer = -1
-        Dim first As Integer
-        Dim last As Integer
-        Dim middle As Integer
-        Dim i As Integer
+    predictions = model.predict(img_array)
+    results = decode_predictions(predictions, top=5)
 
-        Console.WriteLine("Enter 5 sorted integer elements:")
+    print("\\nIMAGE CLASSIFICATION RESULTS")
+    print("--------------------------------")
 
-        ' Input validation for array elements
-        For i = 0 To 4
-            Dim input As String
-            Dim value As Integer
-            Dim valid As Boolean = False
+    for i, result in enumerate(results[0]):
+        print(
+            f"{i+1}. Class: {result[1]}, "
+            f"Probability: {result[2]*100:.2f}%"
+        )
 
-            Do
-                Console.Write("Element({0}): ", i)
-                input = SafeReadLine()
+    print("--------------------------------")
+    print("Image classification completed!")
 
-                If Integer.TryParse(input, value) Then
-                    arr(i) = value
-                    valid = True
-                Else
-                    Console.WriteLine("Please enter a valid integer.")
-                End If
-            Loop Until valid
-        Next
+except Exception as e:
+    print("Error:", e)
+    print("Please enter a valid image file path.")`
+},
 
-        Console.WriteLine()
+{
+title: "Program 5 - Autoencoder for Image Reconstruction",
+description: "MNIST image reconstruction",
+code: `import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
 
-        ' Input validation for search element
-        Dim searchInput As String
-        Dim searchValue As Integer
-        Dim searchValid As Boolean = False
+(x_train, _), (x_test, _) = tf.keras.datasets.mnist.load_data()
 
-        Do
-            Console.Write("Enter item for searching: ")
-            searchInput = SafeReadLine()
+x_train = x_train.astype("float32") / 255.0
+x_test = x_test.astype("float32") / 255.0
 
-            If Integer.TryParse(searchInput, searchValue) Then
-                s = searchValue
-                searchValid = True
-            Else
-                Console.WriteLine("Please enter a valid integer.")
-            End If
-        Loop Until searchValid
+x_train = np.reshape(x_train, (-1, 28, 28, 1))
+x_test = np.reshape(x_test, (-1, 28, 28, 1))
 
-        first = 0
-        last = 4
+input_img = tf.keras.Input(shape=(28, 28, 1))
 
-        ' Binary search logic
-        While first <= last
-            middle = (first + last) \ 2
+x = tf.keras.layers.Conv2D(
+    32, (3, 3), activation="relu", padding="same"
+)(input_img)
 
-            If arr(middle) < s Then
-                first = middle + 1
-            ElseIf arr(middle) = s Then
-                flag = middle
-                Exit While
-            Else
-                last = middle - 1
-            End If
-        End While
+x = tf.keras.layers.MaxPooling2D(
+    (2, 2), padding="same"
+)(x)
 
-        Console.WriteLine()
-        If flag <> -1 Then
-            Console.WriteLine("Item found at index {0}.", flag)
-        Else
-            Console.WriteLine("Item not found.")
-        End If
+x = tf.keras.layers.Conv2D(
+    16, (3, 3), activation="relu", padding="same"
+)(x)
 
-        Console.ReadKey()
-    End Sub
-End Module
+encoded = tf.keras.layers.MaxPooling2D(
+    (2, 2), padding="same"
+)(x)
 
-            </code></pre>
-        </td>
-    </tr>
-  <tr>
-        <td>College website</td>
-        <td>
-            <pre><code>
+x = tf.keras.layers.Conv2D(
+    16, (3, 3), activation="relu", padding="same"
+)(encoded)
 
-                <p>
-&lt;%@ Page language="C#" AutoEventWireup="true" %&gt;<br>
-&lt;!DOCTYPE html&gt;<br>
-&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;<br>
-&lt;head runat="server"&gt;<br>
-&lt;title&gt;My College Website&lt;/title&gt;<br>
-&lt;/head&gt;<br>
-&lt;body&gt;<br>
-&lt;form id="form1" runat="server"&gt;<br>
-&lt;div style="text-align:center; font-family:Arial;"&gt;<br>
-&lt;h1&gt;Welcome to Nehru College&lt;/h1&gt;<br>
-&lt;h3&gt;Affiliated to Bharathiar University&lt;/h3&gt;<br>
-&lt;hr/&gt;<br>
-&lt;h2&gt;Departments&lt;/h2&gt;<br>
-&lt;ol style="list-style-type:none;"&gt;<br>
-&lt;li&gt;Computer Applications&lt;/li&gt;<br>
-&lt;li&gt;Commerce&lt;/li&gt;<br>
-&lt;li&gt;Tamil Literature&lt;/li&gt;<br>
-&lt;/ol&gt;<br>
-&lt;hr/&gt;<br>
-&lt;h2&gt;Contact Us&lt;/h2&gt;<br>
-&lt;p&gt;Email: info@nehrucollege.edu&lt;/p&gt;<br>
-&lt;p&gt;Phone: +91 987654321&lt;/p&gt;<br>
-&lt;p&gt;Location: Coimbatore, Tamil Nadu&lt;/p&gt;<br>
-&lt;/div&gt;<br>
-&lt;/form&gt;<br>
-&lt;/body&gt;<br>
-&lt;/html&gt;
-</p>
-             </code></pre>
-        </td>
-    </tr>
-    
+x = tf.keras.layers.UpSampling2D((2, 2))(x)
 
-<tr>
-        <td>online examination</td>
-        <td>
-            <pre><code>
+x = tf.keras.layers.Conv2D(
+    32, (3, 3), activation="relu", padding="same"
+)(x)
 
-                <p>
-<p>
-&lt;%@ page language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;!DOCTYPE html&gt;<br>
-&lt;html&gt;<br>
-&lt;head&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Online Exam&lt;/title&gt;<br>
-&lt;/head&gt;<br>
-&lt;body&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;form runat=&quot;server&quot;&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Online Examination System&lt;/h2&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblQuestion&quot; runat=&quot;server&quot; Text=&quot;Q1. What is the capital of India?&quot;&gt;&lt;/asp:Label&gt;&lt;br /&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:RadioButtonList ID=&quot;rblOptions&quot; runat=&quot;server&quot;&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Mumbai&quot; Value=&quot;Mumbai&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Delhi&quot; Value=&quot;Delhi&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Chennai&quot; Value=&quot;Chennai&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Kolkata&quot; Value=&quot;Kolkata&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/asp:RadioButtonList&gt;&lt;br /&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Button ID=&quot;btnSubmit&quot; runat=&quot;server&quot; Text=&quot;Submit&quot; OnClick=&quot;btnSubmit_Click&quot; /&gt;&lt;br /&gt;&lt;hr /&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblResult&quot; runat=&quot;server&quot; ForeColor=&quot;Blue&quot;&gt;&lt;/asp:Label&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;<br>
-&lt;/body&gt;<br>
-&lt;/html&gt;
-&lt;%@ page language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;!DOCTYPE html&gt;<br>
-&lt;html&gt;<br>
-&lt;head&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Online Exam&lt;/title&gt;<br>
-&lt;/head&gt;<br>
-&lt;body&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;form runat=&quot;server&quot;&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Online Examination System&lt;/h2&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblQuestion&quot; runat=&quot;server&quot; Text=&quot;Q1. What is the capital of India?&quot;&gt;&lt;/asp:Label&gt;&lt;br /&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:RadioButtonList ID=&quot;rblOptions&quot; runat=&quot;server&quot;&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Mumbai&quot; Value=&quot;Mumbai&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Delhi&quot; Value=&quot;Delhi&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Chennai&quot; Value=&quot;Chennai&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ListItem Text=&quot;Kolkata&quot; Value=&quot;Kolkata&quot;&gt;&lt;/asp:ListItem&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/asp:RadioButtonList&gt;&lt;br /&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Button ID=&quot;btnSubmit&quot; runat=&quot;server&quot; Text=&quot;Submit&quot; OnClick=&quot;btnSubmit_Click&quot; /&gt;&lt;br /&gt;&lt;hr /&gt;<br><br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblResult&quot; runat=&quot;server&quot; ForeColor=&quot;Blue&quot;&gt;&lt;/asp:Label&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;<br>
-&lt;/body&gt;<br>
-&lt;/html&gt;
-</p>
-</p>
-             </code></pre>
-        </td>
-    </tr>  
-    <tr>
-        <td>Mobile shop</td>
-        <td>
-            <pre><code>
+x = tf.keras.layers.UpSampling2D((2, 2))(x)
 
-                <p>
-<p>
-&lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;br&gt;
-&lt;!DOCTYPE HTML&gt;&lt;br&gt;
-&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;br&gt;
-&lt;head runat=&quot;server&quot;&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;title&gt;Online Mobile Shop&lt;/title&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;style&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body { font-family: Arial; margin: 20px; }&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;table { border-collapse: collapse; width: 60%; margin-bottom: 20px; }&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;th, td { border: 1px solid #ccc; padding: 8px; text-align: left; background-color: #82f2f2; }&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;/style&gt;&lt;br&gt;
-&lt;/head&gt;&lt;br&gt;
-&lt;body&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;form id=&quot;form1&quot; runat=&quot;server&quot;&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Online Mobile Shop&lt;/h1&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:GridView ID=&quot;gvMobiles&quot; runat=&quot;server&quot; AutoGenerateColumns=&quot;false&quot; OnRowCommand=&quot;AddToCart&quot;&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Columns&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:BoundField DataField=&quot;Name&quot; HeaderText=&quot;Mobile Name&quot; /&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:BoundField DataField=&quot;Price&quot; HeaderText=&quot;Price ($)&quot; /&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:ButtonField Text=&quot;Add to Cart&quot; CommandName=&quot;Add&quot; /&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Columns&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/asp:GridView&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Shopping Cart&lt;/h2&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:GridView ID=&quot;gvCart&quot; runat=&quot;server&quot; AutoGenerateColumns=&quot;true&quot;&gt;&lt;/asp:GridView&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;&lt;br&gt;
-&lt;/body&gt;&lt;br&gt;
-&lt;/html&gt;
-    &lt;asp:Label ID=&quot;lblTotal&quot; runat=&quot;server&quot; Font-Bold=&quot;true&quot; /&gt;&lt;br&gt;
-&lt;script runat=&quot;server&quot;&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;static List&lt;dynamic&gt; mobiles = new List&lt;dynamic&gt; {&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;Samsung Galaxy&quot;, Price = 799 },&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;iPhone 14&quot;, Price = 999 },&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;OnePlus 10&quot;, Price = 699 },&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new { Name = &quot;Pixel 7&quot;, Price = 599 }&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;};&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;static List&lt;dynamic&gt; cart = new List&lt;dynamic&gt;();&lt;br&gt;&lt;br&gt;
+decoded = tf.keras.layers.Conv2D(
+    1, (3, 3), activation="sigmoid", padding="same"
+)(x)
 
-&nbsp;&nbsp;&nbsp;&nbsp;protected void Page_Load(object sender, EventArgs e)&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (!IsPostBack)&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gvMobiles.DataSource = mobiles;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gvMobiles.DataBind();&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BindCart();&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;&lt;br&gt;
+autoencoder = tf.keras.Model(input_img, decoded)
 
-&nbsp;&nbsp;&nbsp;&nbsp;protected void AddToCart(object sender, GridViewCommandEventArgs e)&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (e.CommandName == &quot;Add&quot;)&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int index = Convert.ToInt32(e.CommandArgument);&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cart.Add(mobiles[index]);&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BindCart();&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;}&lt;br&gt;&lt;/script&gt;
-    void BindCart()<br>
-{<br>
-&nbsp;&nbsp;&nbsp;&nbsp;gvCart.DataSource = cart;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;gvCart.DataBind();<br>
-&nbsp;&nbsp;&nbsp;&nbsp;lblTotal.Text = &quot;Total: $&quot; + cart.Sum(x =&gt; (int)x.Price);<br>
+autoencoder.compile(
+    optimizer="adam",
+    loss="binary_crossentropy"
+)
+
+autoencoder.summary()
+
+print("\\nTraining Autoencoder...")
+
+history = autoencoder.fit(
+    x_train,
+    x_train,
+    epochs=5,
+    batch_size=128,
+    shuffle=True,
+    validation_data=(x_test, x_test)
+)
+
+decoded_imgs = autoencoder.predict(x_test)
+
+n = 10
+plt.figure(figsize=(20, 4))
+
+for i in range(n):
+    ax = plt.subplot(2, n, i + 1)
+    plt.imshow(x_test[i].reshape(28, 28), cmap="gray")
+    plt.title("Original")
+    plt.axis("off")
+
+    ax = plt.subplot(2, n, i + 1 + n)
+    plt.imshow(decoded_imgs[i].reshape(28, 28), cmap="gray")
+    plt.title("Reconstructed")
+    plt.axis("off")
+
+plt.tight_layout()
+plt.savefig("reconstructed_images.png")
+plt.show()
+
+loss = autoencoder.evaluate(x_test, x_test, verbose=0)
+
+print("\\nAutoencoder Training Completed!")
+print("Test Loss:", loss)
+print("Reconstructed images saved as reconstructed_images.png")`
+},
+
+{
+title: "Program 6 - LSTM for Time-Series Prediction",
+description: "Sine wave sequence prediction",
+code: `import numpy as np
+import tensorflow as tf
+import matplotlib.pyplot as plt
+
+from sklearn.preprocessing import MinMaxScaler
+
+time = np.arange(0, 200, 0.1)
+data = np.sin(time)
+data = data.reshape(-1, 1)
+
+scaler = MinMaxScaler(feature_range=(0, 1))
+data = scaler.fit_transform(data)
+
+def create_sequences(dataset, time_step=20):
+    X, y = [], []
+
+    for i in range(len(dataset) - time_step):
+        X.append(dataset[i:i + time_step, 0])
+        y.append(dataset[i + time_step, 0])
+
+    return np.array(X), np.array(y)
+
+time_step = 20
+
+X, y = create_sequences(data, time_step)
+X = X.reshape(X.shape[0], X.shape[1], 1)
+
+split = int(len(X) * 0.8)
+
+X_train = X[:split]
+X_test = X[split:]
+y_train = y[:split]
+y_test = y[split:]
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(time_step, 1)),
+    tf.keras.layers.LSTM(50, return_sequences=True),
+    tf.keras.layers.LSTM(50),
+    tf.keras.layers.Dense(25, activation="relu"),
+    tf.keras.layers.Dense(1)
+])
+
+model.compile(
+    optimizer="adam",
+    loss="mean_squared_error"
+)
+
+model.summary()
+
+print("\\nTraining LSTM Model...")
+
+history = model.fit(
+    X_train,
+    y_train,
+    epochs=20,
+    batch_size=32,
+    validation_data=(X_test, y_test),
+    verbose=1
+)
+
+predictions = model.predict(X_test)
+predictions = scaler.inverse_transform(predictions)
+
+actual_values = scaler.inverse_transform(
+    y_test.reshape(-1, 1)
+)
+
+plt.figure(figsize=(12, 5))
+plt.plot(actual_values, label="Actual Values")
+plt.plot(predictions, label="Predicted Values")
+plt.title("LSTM Time-Series Prediction")
+plt.xlabel("Time Steps")
+plt.ylabel("Value")
+plt.legend()
+plt.grid(True)
+plt.savefig("lstm_prediction.png")
+plt.show()
+
+last_sequence = data[-time_step:].reshape(1, time_step, 1)
+
+next_prediction = model.predict(last_sequence)
+next_prediction = scaler.inverse_transform(next_prediction)
+
+print("\\nLSTM MODEL RESULTS")
+print("-----------------------------")
+print("Predicted Next Value:", next_prediction[0][0])
+print("Model Test Loss:", model.evaluate(X_test, y_test, verbose=0))
+print("-----------------------------")
+print("Prediction graph saved as lstm_prediction.png")`
+},
+
+{
+title: "Program 7 - Deep Learning Application for Image/Text Classification",
+description: "Image classification using MobileNetV2",
+code: `import tensorflow as tf
+import numpy as np
+
+from tensorflow.keras.applications.mobilenet_v2 import (
+    MobileNetV2,
+    preprocess_input,
+    decode_predictions
+)
+
+from tensorflow.keras.preprocessing import image
+
+print("Loading MobileNetV2 model...")
+
+model = MobileNetV2(weights="imagenet")
+
+print("Model loaded successfully!")
+
+img_path = input(
+    "\\nEnter image path: "
+).strip().strip('"').strip("'")
+
+try:
+    img = image.load_img(
+        img_path,
+        target_size=(224, 224)
+    )
+
+    img_array = image.img_to_array(img)
+
+    img_array = np.expand_dims(
+        img_array, axis=0
+    )
+
+    img_array = preprocess_input(img_array)
+
+    predictions = model.predict(img_array)
+
+    results = decode_predictions(
+        predictions, top=5
+    )
+
+    print("\\nIMAGE CLASSIFICATION RESULTS")
+    print("--------------------------------")
+
+    for i, result in enumerate(results[0]):
+        print(
+            f"{i+1}. Class: {result[1]}, "
+            f"Confidence: {result[2]*100:.2f}%"
+        )
+
+    print("--------------------------------")
+    print("Image classification completed!")
+
+except Exception as e:
+    print("Error:", e)
+    print("Please enter a valid JPG or PNG image path.")`
 }
-&lt;/script&gt;<br>
-&lt;/body&gt;<br>
-&lt;/html&gt;
-</p>
-</p>
-             </code></pre>
-        </td>
-    </tr>
-    <tr>
-        <td>regestation form</td>
-        <td>
-            <pre><code>
 
-                <p>
-                    &lt;%@ Page Language=&quot;C#&quot; AutoEventWireup=&quot;true&quot; %&gt;&lt;br&gt;
-&lt;!DOCTYPE html&gt;&lt;br&gt;
-&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;&lt;br&gt;
-&lt;head runat=&quot;server&quot;&gt;&lt;title&gt;Register&lt;/title&gt;&lt;/head&gt;&lt;br&gt;
-&lt;body&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;form id=&quot;form1&quot; runat=&quot;server&quot;&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Register&lt;/h2&gt;&lt;br&gt;
+];
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Label ID=&quot;lblMsg&quot; runat=&quot;server&quot; ForeColor=&quot;Green&quot;&gt;&lt;/asp:Label&gt;&lt;br /&gt;&lt;br&gt;
+const list = document.getElementById("programList");
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Name:&lt;br /&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:TextBox ID=&quot;txtName&quot; runat=&quot;server&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+programs.forEach((program, index) => {
+    const card = document.createElement("section");
+    card.className = "program";
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Email:&lt;br /&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:TextBox ID=&quot;txtEmail&quot; runat=&quot;server&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+    const details = document.createElement("div");
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Password:&lt;br /&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:TextBox ID=&quot;txtPass&quot; runat=&quot;server&quot; TextMode=&quot;Password&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+    const title = document.createElement("h3");
+    title.textContent = program.title;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:Button ID=&quot;btnSubmit&quot; runat=&quot;server&quot; Text=&quot;Register&quot; OnClick=&quot;btnSubmit_Click&quot; /&gt;&lt;br /&gt;&lt;br&gt;
+    const description = document.createElement("p");
+    description.textContent = program.description;
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;asp:RequiredFieldValidator ControlToValidate=&quot;txtName&quot; runat=&quot;server&quot; ErrorMessage=&quot;Name Required&quot; ForeColor=&quot;Red&quot; /&gt;&lt;br&gt;
-&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;&lt;br&gt;
-&lt;/body&gt;&lt;br&gt;
-&lt;/html&gt;
-                    &lt;asp:RequiredFieldValidator ControlToValidate=&quot;txtEmail&quot;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;runat=&quot;server&quot; ErrorMessage=&quot;Email Required&quot; ForeColor=&quot;Red&quot; Display=&quot;Dynamic&quot; /&gt;&lt;br /&gt;<br><br>
+    details.appendChild(title);
+    details.appendChild(description);
 
-&lt;asp:RequiredFieldValidator ControlToValidate=&quot;txtPass&quot;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;runat=&quot;server&quot; ErrorMessage=&quot;Password Required&quot; ForeColor=&quot;Red&quot; Display=&quot;Dynamic&quot; /&gt;&lt;br /&gt;<br><br>
+    const button = document.createElement("button");
+    button.className = "copy-btn";
+    button.textContent = "Copy Code";
 
-&lt;/form&gt;<br><br>
+    button.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(program.code);
+            button.textContent = "Copied!";
+            button.classList.add("copied");
 
-&lt;script runat=&quot;server&quot;&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;protected void btnSubmit_Click(object sender, EventArgs e)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;{<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if (Page.IsValid)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lblMsg.Text = &quot;Thank you for registering, &quot; + txtName.Text + &quot;!&quot;;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txtName.Text = string.Empty;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txtEmail.Text = string.Empty;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txtPass.Text = string.Empty;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
-&nbsp;&nbsp;&nbsp;&nbsp;}<br>
-&lt;/script&gt;<br><br>
+            setTimeout(() => {
+                button.textContent = "Copy Code";
+                button.classList.remove("copied");
+            }, 1800);
 
-&lt;/body&gt;<br>
-&lt;/html&gt;
-                    
-</p>
-             </code></pre>
-        </td>
-    </tr>
-    
-</table>
+        } catch (error) {
+            const textarea = document.createElement("textarea");
+            textarea.value = program.code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            textarea.remove();
+
+            button.textContent = "Copied!";
+            setTimeout(() => {
+                button.textContent = "Copy Code";
+            }, 1800);
+        }
+    });
+
+    card.appendChild(details);
+    card.appendChild(button);
+    list.appendChild(card);
+});
+</script>
 
 </body>
 </html>
